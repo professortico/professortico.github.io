@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de Vídeos com IA · Prof. Tico</title>
+<meta name="description" content="Faça vídeos curtos de curiosidade em desenho animado conversando com a IA. Curso passo a passo, clique por clique, com pacote pronto. Serve pra Shorts, Reels, TikTok e Kwai.">
+<meta property="og:title" content="Fábrica de Vídeos com IA · Prof. Tico">
+<meta property="og:description" content="Vídeos curtos de curiosidade em desenho animado, feitos conversando com a IA.">
+<meta property="og:image" content="https://professortico.github.io/img/capa-produto.jpg">
+<link rel="icon" href="img/tico_capa.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1d1b18; --papel:#fbf4e6; --papel2:#f3e8d2; --teal:#1f9aab; --laranja:#f27a12; --amarelo:#ffd23a; --cinza:#6b645a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Nunito,Georgia,sans-serif;font-weight:500;color:var(--tinta);font-size:18px;line-height:1.6;
+  background:var(--papel);
+  background-image:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1px);background-size:22px 22px;
+}
+html,body{overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.mao{font-family:Caveat,cursive;font-weight:700;color:var(--laranja);line-height:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.estreito{max-width:700px}
+a{color:inherit}
+
+.marca{background:linear-gradient(104deg,transparent 2%,var(--amarelo) 3%,var(--amarelo) 96%,transparent 98%);background-size:100% 52%;background-repeat:no-repeat;background-position:0 78%;padding:0 .08em}
+.risco{position:relative;white-space:nowrap}
+.risco svg{position:absolute;left:-2%;bottom:-.28em;width:104%;height:.5em;overflow:visible}
+
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--tinta);color:var(--papel);text-decoration:none;font:600 20px Fredoka;padding:17px 30px;border-radius:12px;transition:transform .15s,background .15s}
+.btn:hover{background:#000;transform:translateY(-2px)}
+.btn i{font-style:normal;transition:transform .15s}.btn:hover i{transform:translateX(4px)}
+
+nav{padding:22px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px Fredoka;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--tinta);object-fit:cover;object-position:50% 12%}
+nav a.mini{font:600 16px Fredoka;text-decoration:none;border-bottom:2px solid var(--tinta)}
+
+.hero{padding:30px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.sobre{font:700 15px Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,6.2vw,76px);margin-bottom:26px}
+.hero .lead{font-size:20px;max-width:520px;margin-bottom:30px;color:#3a3630}
+.redes{margin-top:34px;font-size:15px;color:var(--cinza)}
+.redes b{color:var(--tinta);font-weight:800}
+
+.palco{position:relative;justify-self:center;width:300px}
+.cel{position:relative;width:270px;aspect-ratio:9/19;background:#141414;border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(60,40,10,.45),0 0 0 2px #2a2a2a inset;transform:rotate(3deg)}
+.cel::before{content:"";position:absolute;top:18px;left:50%;width:70px;height:20px;background:#141414;border-radius:20px;transform:translateX(-50%);z-index:2}
+.cel video{width:100%;height:100%;object-fit:cover;border-radius:32px;background:#000}
+.som{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--amarelo);color:var(--tinta);border:0;border-radius:999px;padding:11px 18px;font:600 17px Fredoka;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:pulsa 1.6s ease-in-out infinite}
+.som.ligado{background:rgba(20,20,20,.75);color:#fff;animation:none;font-size:15px;padding:8px 14px;bottom:24px}
+@keyframes pulsa{50%{transform:translateX(-50%) scale(1.07)}}
+.anot{position:absolute;font-size:27px;width:170px}
+.anot svg{display:block;margin-top:4px}
+.anot.a1{left:-190px;top:70px;transform:rotate(-6deg);text-align:right}
+.anot.a2{right:-170px;bottom:90px;transform:rotate(5deg)}
+.tico-canto{position:absolute;left:-60px;bottom:-40px;width:130px;transform:rotate(-4deg)}
+
+.faixa{background:var(--tinta);color:var(--papel);padding:16px 0;overflow:hidden;white-space:nowrap;font:600 20px Fredoka;transform:rotate(-1.2deg);margin:0 -20px}
+.faixa span{display:inline-block;padding-right:40px;animation:rola 28s linear infinite}
+.faixa em{font-style:normal;color:var(--amarelo)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.rotulo{display:inline-block;font-size:30px;transform:rotate(-2deg);margin-bottom:8px}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:22px}
+p+p{margin-top:16px}
+
+.carta .wrap{display:grid;grid-template-columns:200px 1fr;gap:50px;align-items:start}
+.carta .foto{position:sticky;top:30px;text-align:center}
+.carta .foto img{width:190px;margin:0 auto}
+.carta .foto .mao{font-size:26px;margin-top:6px;transform:rotate(-3deg)}
+.carta p{font-size:19px}
+.assina{font:700 34px Caveat;color:var(--tinta);margin-top:26px}
+
+.passos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:2px solid var(--tinta)}
+.passo{padding:30px 28px 10px 0}
+.passo+.passo{padding-left:28px;border-left:2px dashed #c9bba2}
+.passo .num{font:600 64px Fredoka;color:var(--teal);line-height:1;margin-bottom:10px}
+.passo h3{font-size:26px;margin-bottom:10px}
+.passo p{font-size:17px;color:#3a3630}
+.fala{margin-top:16px;background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:16px;font-weight:700;box-shadow:0 2px 0 #e3d6bd}
+
+.claro{background:var(--papel2)}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:70px}
+.item.inv .midia{order:2}
+.item h3{font-size:34px;margin-bottom:14px}
+.item p{color:#3a3630}
+.item .det{margin-top:18px;font-size:16px;color:var(--cinza)}
+.leque{position:relative;height:420px}
+.leque img{position:absolute;width:52%;box-shadow:0 18px 40px -14px rgba(60,40,10,.5);border-radius:4px}
+.leque img:nth-child(1){left:2%;top:40px;transform:rotate(-8deg)}
+.leque img:nth-child(2){left:24%;top:10px;transform:rotate(-1deg);z-index:2}
+.leque img:nth-child(3){left:46%;top:46px;transform:rotate(7deg);z-index:3}
+.tela{border-radius:12px;overflow:hidden;box-shadow:0 22px 44px -16px rgba(60,40,10,.5);border:8px solid #141414;transform:rotate(-1.5deg)}
+.caixa-pacote{background:var(--tinta);color:#e9e3d6;border-radius:14px;padding:28px;font:500 15px ui-monospace,Menlo,Consolas,monospace;line-height:1.9;transform:rotate(1deg);box-shadow:0 22px 44px -16px rgba(60,40,10,.5)}
+.caixa-pacote b{color:var(--amarelo);font-weight:600}
+.caixa-pacote .ok{color:#7fd69b}
+.lista-pedidos{background:#fff;border-radius:6px;padding:26px 28px;box-shadow:0 22px 44px -16px rgba(60,40,10,.35);transform:rotate(-1deg);background-image:repeating-linear-gradient(transparent 0 35px,#e6eef5 35px 36px);font-size:17px;font-weight:700;line-height:36px}
+.lista-pedidos div::before{content:"→ ";color:var(--laranja)}
+
+.trilho{display:flex;gap:16px;overflow-x:auto;padding:10px 22px 26px;scroll-snap-type:x mandatory;margin-top:36px}
+.trilho img{width:170px;flex-shrink:0;aspect-ratio:9/16;object-fit:cover;border-radius:14px;scroll-snap-align:start;box-shadow:0 12px 26px -12px rgba(60,40,10,.5)}
+.trilho img:nth-child(odd){transform:rotate(-1.5deg)}.trilho img:nth-child(even){transform:rotate(1.5deg) translateY(8px)}
+@media (min-width:1100px){.trilho{display:grid;grid-template-columns:repeat(5,170px);justify-content:center;gap:22px 18px;overflow:visible}}
+
+.aulas{margin-top:30px;border-top:2px solid var(--tinta)}
+.aula{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:18px 0;border-bottom:1px dashed #c9bba2;align-items:baseline}
+.aula .n{font:600 30px Fredoka;color:var(--teal)}
+.aula b{font:600 21px Fredoka}
+.aula span{display:block;font-size:16px;color:var(--cinza);margin-top:2px}
+.aula em{display:inline-block;font-style:normal;font-size:26px;transform:rotate(-3deg);margin-top:4px}
+.contas{margin-top:34px;border-top:2px solid var(--tinta)}
+.conta{display:grid;grid-template-columns:1fr auto;gap:20px;padding:18px 0;border-bottom:1px dashed #c9bba2;align-items:baseline}
+.conta b{font:600 21px Fredoka}
+.conta span{display:block;font-size:15.5px;color:var(--cinza);margin-top:2px}
+.conta .v{font:600 19px Fredoka;white-space:nowrap}
+
+.oferta{text-align:center}
+.ticket{position:relative;max-width:520px;margin:40px auto 0;background:#fff;border-radius:18px;padding:40px 36px 34px;text-align:left;box-shadow:0 30px 60px -24px rgba(60,40,10,.45)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:var(--furo,60%);width:34px;height:34px;border-radius:50%;background:var(--papel2)}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.ticket h3{font-size:28px;margin-bottom:16px}
+.ticket ul{list-style:none}
+.ticket li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid #f0e8d8;font-weight:700}
+.ticket li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+.corte{border-top:2px dashed #d8cbb2;margin:26px -36px 22px}
+.valor{text-align:center}
+.valor .num{font:600 64px Fredoka;line-height:1}
+.valor .num small{font-size:28px;vertical-align:.9em;margin-right:4px}
+.valor p{font-size:15px;color:var(--cinza);margin:6px 0 20px}
+.valor .btn{width:100%;justify-content:center}
+.garantia{display:flex;gap:16px;align-items:center;max-width:520px;margin:26px auto 0;text-align:left;font-size:16px}
+.selo7{flex-shrink:0;width:78px;height:78px;border-radius:50%;border:3px solid var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 30px Fredoka;line-height:.9;transform:rotate(-8deg)}
+.selo7 small{font:700 11px Nunito;letter-spacing:.08em}
+
+details{border-bottom:1px solid #d8cbb2;padding:20px 0}
+details:first-of-type{border-top:2px solid var(--tinta)}
+summary{font:600 21px Fredoka;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:.8;color:var(--laranja);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:#3a3630;font-size:17px}
+
+.final{text-align:center;padding:90px 0 110px}
+.final img{width:150px;margin:0 auto 10px}
+.final h2{max-width:640px;margin:0 auto 28px}
+
+footer{border-top:2px solid var(--tinta);padding:30px 0 40px;font-size:14px;color:var(--cinza)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .hero{padding:10px 0 70px}
+  .hero .wrap,.item,.carta .wrap{grid-template-columns:1fr;gap:34px}
+  .palco{width:250px;margin-top:10px}
+  .cel{width:230px}
+  .anot{font-size:22px;width:120px}
+  .anot.a1{left:-118px;top:40px}.anot.a2{right:-110px;bottom:60px}
+  .anot svg{width:90px}
+  .tico-canto{width:100px;left:-40px}
+  .passos{grid-template-columns:1fr}
+  .passo,.passo+.passo{padding:26px 0 6px;border-left:0}
+  .passo+.passo{border-top:1px dashed #c9bba2}
+  .item.inv .midia{order:0}
+  .item{margin-top:56px}
+  .leque{height:300px}
+  .carta .foto{position:static}
+  .carta .foto img{width:140px}
+  section{padding:70px 0}
+}
+@media (max-width:480px){
+  .anot{display:none}
+  .palco{width:230px}.tico-canto{left:-30px}
+  .ticket{padding:34px 24px 28px}.corte{margin:22px -24px 20px}
+  .leque{height:350px}
+  .lista-pedidos{font-size:15px;line-height:30px;background-image:repeating-linear-gradient(transparent 0 29px,#e6eef5 29px 30px)}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="img/tico_capa.svg" alt="">Prof. Tico</a>
+  <a class="mini" href="#oferta">Quero o curso</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="sobre">Curso do Prof. Tico</div>
+      <h1>Você pede.<br>A IA faz o <span class="risco">desenho<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 13 C 50 4, 120 3, 197 9" stroke="#f27a12" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br>animado.</h1>
+      <p class="lead">Aprenda a fazer vídeos curtos de curiosidade, com roteiro, narração, legenda e música, <span class="marca">só conversando com a IA</span>. Sem editor de vídeo e sem aparecer.</p>
+      <a class="btn" href="#oferta">Quero montar minha fábrica <i>→</i></a>
+      <p class="redes">Um vídeo serve pra <b>YouTube Shorts</b>, <b>Instagram Reels</b>, <b>TikTok</b> e <b>Kwai</b>.</p>
+    </div>
+    <div class="palco">
+      <div class="anot a1 mao">feito só com<br>o pacote do curso
+        <svg width="120" height="40" viewBox="0 0 120 40" style="margin-left:auto"><path d="M5 8 C 40 30, 80 34, 112 26" stroke="#f27a12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 18 L113 26 L100 33" stroke="#f27a12" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="cel"><video id="vid" src="img/exemplo.mp4" muted loop playsinline preload="auto"></video><button class="som" id="som" type="button"><span class="ic">🔊</span> toque pra ouvir</button></div>
+      <div class="anot a2 mao">
+        <svg width="110" height="40" viewBox="0 0 110 40"><path d="M105 32 C 70 30, 30 24, 8 8" stroke="#f27a12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 22 L7 7 L21 9" stroke="#f27a12" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        legenda palavra por palavra
+      </div>
+      <img class="tico-canto" src="img/tico_aponta.svg" alt="">
+    </div>
+  </div>
+</header>
+
+<div class="faixa" aria-hidden="true"><span>roteiro <em>✶</em> narração <em>✶</em> cenas animadas <em>✶</em> legenda <em>✶</em> música <em>✶</em> capa <em>✶</em> roteiro <em>✶</em> narração <em>✶</em> cenas animadas <em>✶</em> legenda <em>✶</em> música <em>✶</em> capa <em>✶</em> roteiro <em>✶</em> narração <em>✶</em> cenas animadas <em>✶</em> legenda <em>✶</em> música <em>✶</em> capa <em>✶</em> roteiro <em>✶</em> narração <em>✶</em> cenas animadas <em>✶</em> legenda <em>✶</em> música <em>✶</em> capa <em>✶</em>&nbsp;</span></div>
+
+<section class="carta">
+  <div class="wrap">
+    <div class="foto"><img src="img/tico_explica.svg" alt="Prof. Tico"><div class="mao">esse sou eu!</div></div>
+    <div class="estreito">
+      <div class="rotulo mao">um recado antes</div>
+      <h2>Oi, turma. Deixa eu contar como meus vídeos nascem.</h2>
+      <p>Todo vídeo de curiosidade do meu canal começa com uma conversa. Eu digo o tema, a IA pesquisa, me mostra o roteiro, eu aprovo, e alguns minutos depois o vídeo está pronto: com voz, cenas que mudam o tempo todo, legenda e música baixinha.</p>
+      <p>Muita gente me perguntou como faz. Então juntei tudo num <b>curso</b>: lá você aprende o passo a passo, <b>clique por clique</b>, e ainda leva um <b>pacote pronto</b> pra instalar, feito do jeito que eu trabalho.</p>
+      <p>Não tem promessa de ficar rico. Tem o passo a passo que funciona, explicado do jeito mais simples que eu consegui.</p>
+      <div class="assina">— Prof. Tico</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="rotulo mao">como funciona</div>
+    <h2>Três passos. O primeiro você faz uma vez só.</h2>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Instala</h3><p>Seguindo o curso, você deixa a IA pronta no seu computador. O pacote instala sozinho os programas que faltam.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Pede</h3><p>Fala o tema em português normal. A IA confere os fatos e mostra o roteiro antes de fazer qualquer coisa.</p><div class="fala">faz um vídeo sobre por que o polvo tem três corações</div></div>
+      <div class="passo"><div class="num">3</div><h3>Posta</h3><p>Sai um vídeo vertical prontinho. O mesmo arquivo vai pro YouTube, Instagram, TikTok e Kwai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="claro">
+  <div class="wrap">
+    <div class="rotulo mao">o que vem no curso</div>
+    <h2>Tudo que você recebe</h2>
+
+    <div class="item">
+      <div class="midia"><div class="tela"><img src="img/video-curso-2.jpg" alt="Cena do vídeo do curso"></div></div>
+      <div>
+        <h3>O curso, clique por clique</h3>
+        <p>Pra quem prefere ver acontecendo. Cada tela aparece com o mouse indo no lugar certo: onde baixar, onde clicar, o que escrever. Dá pra pausar e ir fazendo junto.</p>
+        <p class="det">5 minutos · direto ao ponto</p>
+      </div>
+    </div>
+
+    <div class="item inv">
+      <div class="midia leque"><img src="img/livro-p01.jpg" alt="Resumo ilustrado"><img src="img/livro-p04.jpg" alt="Página do resumo"><img src="img/livro-p08.jpg" alt="Página do resumo"></div>
+      <div>
+        <h3>Resumo pra consultar</h3>
+        <p>Esqueceu um passo? Abre o resumo e acha rapidinho, com as telas desenhadas e eu apontando onde clicar. Tem também o que prende quem assiste e o que pode e não pode de música e imagem.</p>
+        <p class="det">PDF ilustrado · abre no celular</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="midia"><div class="caixa-pacote">
+        <b>fabrica-de-videos/</b><br>
+        <span class="ok">✓</span> mascote animado<br>
+        <span class="ok">✓</span> 10 tipos de cena<br>
+        <span class="ok">✓</span> legenda palavra por palavra<br>
+        <span class="ok">✓</span> música abaixa quando a voz fala<br>
+        <span class="ok">✓</span> narração com voz de IA<br>
+        <span class="ok">✓</span> instalador pra Windows e Mac
+      </div></div>
+      <div>
+        <h3>O kit pronto</h3>
+        <p>Você vai receber o kit pronto pra instalar.</p>
+      </div>
+    </div>
+
+    <div class="item inv">
+      <div class="midia"><div class="lista-pedidos">
+        <div>me dá 10 ideias de curiosidade sobre o mar</div>
+        <div>deixa a fala 3 mais curta</div>
+        <div>faz a capa com o título grande</div>
+        <div>escreve a descrição com 5 hashtags</div>
+        <div>planeja os vídeos da semana</div>
+      </div></div>
+      <div>
+        <h3>20 pedidos prontos</h3>
+        <p>Frases que funcionam, pra copiar e colar. De ideia de tema até título, capa e planejamento da semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="rotulo mao">por dentro dos vídeos</div>
+    <h2>A imagem muda a cada poucos segundos</h2>
+    <p class="estreito">É isso que segura quem está rolando a tela. O pacote já vem com estes tipos de cena, e a IA escolhe qual combina com cada frase.</p>
+  </div>
+  <div class="trilho"><img src="img/cenas/c0.jpg" alt=""><img src="img/cenas/c1.jpg" alt=""><img src="img/cenas/c2.jpg" alt=""><img src="img/cenas/c3.jpg" alt=""><img src="img/cenas/c4.jpg" alt=""><img src="img/cenas/c5.jpg" alt=""><img src="img/cenas/c6.jpg" alt=""><img src="img/cenas/c7.jpg" alt=""><img src="img/cenas/c8.jpg" alt=""><img src="img/cenas/c9.jpg" alt=""></div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap estreito">
+    <div class="rotulo mao">o que você vai aprender</div>
+    <h2>Do computador desligado ao vídeo postado</h2>
+    <p>Cada etapa mostrada na tela, do jeito que eu faço aqui:</p>
+    <div class="aulas">
+      <div class="aula"><div class="n">01</div><div><b>Preparar o computador</b><span>O que deixar pronto antes de tudo, no Windows ou no Mac.</span></div></div>
+      <div class="aula"><div class="n">02</div><div><b>Configurar a IA do jeito certo</b><span>A configuração que transforma a IA na sua fábrica de vídeos.</span></div></div>
+      <div class="aula"><div class="n">03</div><div><b>Instalar as skills</b><span>O que faz o trabalho pesado sozinho, sem você abrir editor nenhum.</span><em class="mao">o pulo do gato</em></div></div>
+      <div class="aula"><div class="n">04</div><div><b>Dar voz ao narrador</b><span>Como ligar uma voz de IA natural, em português.</span></div></div>
+      <div class="aula"><div class="n">05</div><div><b>Pedir e aprovar o primeiro vídeo</b><span>As frases certas pra IA acertar de primeira.</span></div></div>
+      <div class="aula"><div class="n">06</div><div><b>Publicar sem dor de cabeça</b><span>O que pode e o que não pode pra não levar bloqueio.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta claro" id="oferta">
+  <div class="wrap">
+    <div class="rotulo mao">bora?</div>
+    <h2>Monte sua fábrica de vídeos hoje</h2>
+    <div class="ticket">
+      <h3>Fábrica de Vídeos com IA</h3>
+      <ul>
+        <li>Curso em vídeo, clique por clique</li>
+        <li>Resumo ilustrado pra consultar</li>
+        <li>Pacote pronto pra instalar</li>
+        <li>20 pedidos pra copiar e colar</li>
+      </ul>
+      <div class="corte"></div>
+      <div class="valor">
+        <div class="num"><small>R$</small><span id="preco">47</span></div>
+        <p>pagamento único · acesso na hora pelo e-mail</p>
+        <a class="btn" id="comprar" href="#">Comprar agora <i>→</i></a>
+      </div>
+    </div>
+    <div class="garantia"><div class="selo7">7<small>DIAS</small></div><p>Não gostou? Pede o reembolso em até 7 dias pela própria plataforma de pagamento.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap estreito">
+    <div class="rotulo mao">dúvidas</div>
+    <h2>Perguntas que sempre me fazem</h2>
+    <details><summary>Preciso saber editar vídeo ou programar?</summary><p>Não. Você conversa em português, do seu jeito. O curso mostra cada clique.</p></details>
+    <details><summary>Funciona no Windows?</summary><p>Sim, no Windows 10/11 e no Mac. Onde muda alguma coisa, o material mostra os dois jeitos.</p></details>
+    <details><summary>Dá pra fazer pelo celular?</summary><p>Fazer, não: precisa de computador. Postar, sim, normalmente pelo celular.</p></details>
+    <details><summary>Preciso aparecer ou gravar minha voz?</summary><p>Não. A narração é uma voz de IA e as cenas são desenhos.</p></details>
+    <details><summary>Posso monetizar os vídeos?</summary><p>Os vídeos são seus. Só use voz com plano que libere uso comercial e música com licença livre. O curso explica direitinho o que pode.</p></details>
+    <details><summary>Quanto tempo leva pra fazer um vídeo?</summary><p>Depois de instalado, a parte da IA leva poucos minutos. O que mais toma tempo é você escolher o tema e ler o roteiro.</p></details>
+    <details><summary>Tem algum custo além do curso?</summary><p>Sim: a IA que faz os vídeos precisa de um plano pago, de assinatura mensal. No curso eu mostro qual plano escolher e como começar gastando o mínimo.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="img/tico_festa.svg" alt="">
+    <h2>O primeiro vídeo é o mais difícil. Depois vira conversa.</h2>
+    <a class="btn" href="#oferta">Quero o curso <i>→</i></a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--tinta)">Prof. Tico | Curiosidades</b></div>
+  <div style="max-width:560px">Curso independente. YouTube, Instagram, TikTok e Kwai são marcas de suas empresas. Não temos vínculo com nenhuma delas.</div>
+</div></footer>
+
+<script>
+  // ===== troque aqui =====
+  const LINK_PAGAMENTO = ''; // link do checkout da Kiwify
+  const PRECO = '47';
+  // =======================
+  document.getElementById('preco').textContent = PRECO;
+  if (LINK_PAGAMENTO) document.getElementById('comprar').href = LINK_PAGAMENTO;
+  const vid=document.getElementById('vid'), som=document.getElementById('som');
+  let querSom=false;
+  const ativo=()=>navigator.userActivation ? navigator.userActivation.hasBeenActive : false;
+  function mostraBotao(){ if(vid.muted){som.classList.remove('ligado');som.innerHTML='<span class="ic">🔊</span> toque pra ouvir';} else {som.classList.add('ligado');som.innerHTML='<span class="ic">🔇</span> tirar som';} }
+  vid.removeAttribute('autoplay'); vid.pause();
+  som.addEventListener('click',()=>{
+    if(vid.muted){querSom=true;vid.muted=false;vid.currentTime=0;vid.play();}
+    else{querSom=false;vid.muted=true;}
+    mostraBotao();
+  });
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){
+      vid.currentTime=0;
+      vid.muted=!(querSom||ativo());
+      vid.play().catch(()=>{vid.muted=true;vid.play();}).finally(mostraBotao);
+      som.style.visibility='visible';
+    } else { vid.pause(); }
+  },{threshold:.6}).observe(vid);
+  som.style.visibility='hidden';
+</script>
+</body>
+</html>
